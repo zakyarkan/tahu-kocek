@@ -121,17 +121,15 @@ nav button.on{color:var(--g7);font-weight:700}
 .lock{font-size:12px;opacity:.7}
 
 
-nav button{font-size:12px}
+nav button{font-size:11px}
 /* kartu level pedas */
 .item.lvl{padding:0;overflow:visible;display:flex;flex-direction:column;min-height:0}
 .item.lvl .lhead{border-radius:var(--r) var(--r) 0 0;padding:12px 12px 10px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:78px}
 .item.lvl .lname{font-size:20px;font-weight:800;letter-spacing:.2px}
 .item.lvl .chis{display:flex;flex-wrap:wrap;gap:1px;min-height:20px;align-items:center}
-.chili{width:19px;height:19px;color:#fff}
-.nochili{font-size:12px;opacity:.85;font-weight:600}
+.flame{width:24px;height:24px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .item.lvl .txt{padding:9px 12px 12px}
 .item.lvl .nm{font-weight:700}
-.item.lvl .info{font-size:12.5px;color:var(--muted);margin-top:1px}
 .item.lvl .pr{margin-top:5px}
 .lvl0 .lhead{background:linear-gradient(135deg,#d9a441,#b98425)}
 .lvl1 .lhead{background:linear-gradient(135deg,#f08a3c,#dc6a22)}
@@ -142,3 +140,9 @@ nav button{font-size:12px}
 .medit.tk{display:block;padding:10px 0}
 .medit.tk .r2{margin-top:6px}
 .medit.tk .r2:first-child{margin-top:0}
+/* stok */
+.pill.warnp{background:var(--amber1);color:#7a5210}
+.sgrid{display:grid;grid-template-columns:1fr 70px 60px;gap:6px;align-items:center;padding:4px 0;font-size:14px}
+.sgrid.s2{grid-template-columns:1fr 80px}
+.sgrid .inp{padding:8px 6px;font-size:15px;text-align:center}
+.shead2 span{font-size:11.5px;color:var(--muted);text-align:center}
