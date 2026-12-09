@@ -12,6 +12,8 @@ const DEFAULT_MENU = [
   ['Cabe 5','Pedas Tobat',10000,5]
 ];
 const MENU_REV = 2; // naikkan setiap kali menu bawaan berubah
+// Versi aplikasi: tampil kecil di header supaya mudah cek HP sudah memakai versi terbaru
+const APP_VERSION = 'V.1.0';
 const METHODS = ['Tunai','QRIS','Transfer'];
 // Daftar karyawan bawaan (bisa diubah owner di Dashboard Owner)
 const DEFAULT_EMPLOYEES = ['Lanang','Radit','Gufron','Indah'];
@@ -125,6 +127,7 @@ function lockOwner(){ ownerUnlockedUntil=0; toast('Mode owner dikunci'); render(
 
 /* ================= HEADER ================= */
 function renderHeader(){
+  const ve=document.getElementById('appVer'); if(ve) ve.textContent=APP_VERSION;
   if(typeof renderSyncBadge==='function') renderSyncBadge();
   $('#brand').textContent = S.businessName || 'Kasir';
   document.title = 'Kasir ' + (S.businessName||'');
