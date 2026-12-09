@@ -4,13 +4,14 @@
 const K = {settings:'tkj_settings', tx:'tkj_tx', session:'tkj_session', shifts:'tkj_shifts', stock:'tkj_stock', exp:'tkj_exp'};
 // [nama, rasa, harga, tingkat pedas 0-5 = jumlah ikon api]
 const DEFAULT_MENU = [
-  ['Level 0','Asin Gurih',10000,0],
-  ['Level 1','Pedas Santai',10000,1],
-  ['Level 2','Pedas Nagih',10000,2],
-  ['Level 3','Pedas Nampol',10000,3],
-  ['Level 4','Pedas Gila',11000,4],
-  ['Level 5','Pedas Tobat',12000,5]
+  ['Cabe 0','Asin Gurih',10000,0],
+  ['Cabe 1','Pedas Santai',10000,1],
+  ['Cabe 2','Pedas Nagih',10000,2],
+  ['Cabe 3','Pedas Nampol',10000,3],
+  ['Cabe 4','Pedas Gila',10000,4],
+  ['Cabe 5','Pedas Tobat',10000,5]
 ];
+const MENU_REV = 2; // naikkan setiap kali menu bawaan berubah
 const METHODS = ['Tunai','QRIS','Transfer'];
 // Nomor WA tujuan laporan untuk semua HP. Bisa ditimpa per HP lewat Pengaturan.
 const DEFAULT_OWNER_WA = '088297788683';
@@ -28,7 +29,7 @@ function defaultSettings(){
     outlets:['Outlet 1'], deviceOutlet:'Outlet 1',
     menu: DEFAULT_MENU.map(([name,label,price,heat],i)=>({id:'t'+i, name, label, price, heat, active:true})),
     perPorsi: {...DEFAULT_PER_PORSI},
-    menuUpdatedAt: Date.now(),
+    menuUpdatedAt: Date.now(), menuRev: MENU_REV,
     notes:['Dibungkus','Makan di sini']
   };
 }
@@ -37,7 +38,16 @@ let TX = load(K.tx, []);
 let SESSION = load(K.session, {employee:'', shiftStart: Date.now()});
 let SHIFTS = load(K.shifts, []);
 if(!load(K.settings,null)) save(K.settings, S);
-// Nama lengkap menu untuk transaksi & laporan, mis. "Level 3 Pedas Nampol"
+// Nama lengkap menu untuk transaksi & laporan, mis. "Cabe 3 Pedas Nampol"
+// Pembaruan menu untuk HP yang sudah terpasang
+if((S.menuRev||1) < 2){
+  // rev 2: "Level" -> "Cabe", semua menu bawaan Rp 10.000
+  S.menu.forEach(m=>{
+    m.name=String(m.name).replace(/^Level(\s*\d)/i,'Cabe$1');
+    if(/^t[0-5]$/.test(m.id)) m.price=10000;
+  });
+  S.menuRev=2; S.menuUpdatedAt=Date.now(); save(K.settings,S);
+}
 const fullName = m => [m.name, m.label].filter(Boolean).join(' ');
 
 /* ================= STOK & PENGELUARAN (data) ================= */
@@ -604,7 +614,7 @@ function vAtur(){
     <div class="row" style="margin-bottom:10px"><h2 class="grow" style="margin:0">Pengaturan Owner</h2><button class="btn sm" onclick="lockOwner()">🔒 Kunci</button></div>
 
     <div class="card"><b>Menu & harga</b>
-      <p class="small muted">Isi nama (mis. Level 3), nama rasa, harga, dan jumlah ikon api (0–5). Hilangkan centang "Tampil" untuk menyembunyikan menu sementara.</p>
+      <p class="small muted">Isi nama (mis. Cabe 3), nama rasa, harga, dan jumlah ikon api (0–5). Hilangkan centang "Tampil" untuk menyembunyikan menu sementara.</p>
       <div id="menuEd">${S.menu.map(m=>menuRowHtml(m)).join('')}</div>
       <div style="display:flex;gap:8px;margin-top:8px">
         <button class="btn" style="flex:1" onclick="addMenuRow()">+ Tambah menu</button>
@@ -653,7 +663,7 @@ function vAtur(){
 }
 function menuRowHtml(m){
   return `<div class="medit tk" data-id="${m.id}">
-    <div class="r2"><input class="inp nm" value="${esc(m.name||'')}" placeholder="Nama (Level 0)" style="flex:1;min-width:0">
+    <div class="r2"><input class="inp nm" value="${esc(m.name||'')}" placeholder="Nama (Cabe 0)" style="flex:1;min-width:0">
       <input class="inp lb" value="${esc(m.label||'')}" placeholder="Rasa (Asin Gurih)" style="flex:1.4;min-width:0"></div>
     <div class="r2"><input class="inp pr" inputmode="numeric" value="${m.price||''}" placeholder="Harga" style="flex:1;min-width:0">
       <label class="act">🔥 Ikon api <input class="inp ht" inputmode="numeric" value="${m.heat??0}" style="width:52px;text-align:center"></label></div>
