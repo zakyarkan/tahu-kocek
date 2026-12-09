@@ -404,10 +404,7 @@ function openCloseShift(){
     <pre style="white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:13.5px/1.5 system-ui,sans-serif;margin:0 0 12px">${esc(text)}</pre>
     ${ownerWa()?'':'<div class="notice warn">Nomor WA owner belum diisi di Pengaturan, jadi WhatsApp akan meminta pilih kontak.</div>'}
     <button class="btn wa blk" onclick="sendWa()">Kirim ke WhatsApp & tutup shift</button>
-    <div style="display:flex;gap:8px;margin-top:8px">
-      <button class="btn" style="flex:1" onclick="copyShift()">Salin teks</button>
-      <button class="btn" style="flex:1" onclick="finishShift()">Tutup shift tanpa WA</button>
-    </div>`);
+    <button class="btn blk" style="margin-top:8px" onclick="copyShift()">Salin teks</button>`);
 }
 function sendWa(){ const {text}=shiftText(); const n=waNumber(ownerWa()); window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`,'_blank'); finishShift(); }
 function copyShift(){
