@@ -1,5 +1,5 @@
-const CACHE = 'tahukocek-v16';
-const FILES = ['./', './index.html', './app.js', './style.css', './sync.js', './firebase.js', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'tahukocek-v17';
+const FILES = ['./', './index.html', './app.js', './style.css', './sync.js', './firebase.js', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
@@ -13,6 +13,6 @@ self.addEventListener('fetch', e => {
   // File aplikasi: utamakan internet supaya update cepat masuk, kalau offline pakai cache
   e.respondWith(
     fetch(e.request).then(r => put(e.request, r))
-      .catch(() => caches.match(e.request, {ignoreSearch: true}).then(r => r || caches.match('./index.html')))
+      .catch(() => caches.match(e.request, {ignoreSearch: true}).then(r => r || (url.pathname.includes('/owner') ? Response.error() : caches.match('./index.html'))))
   );
 });
