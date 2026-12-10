@@ -199,7 +199,7 @@ const FIRE = '<svg viewBox="0 0 24 24" class="flame"><path d="M12 1.8c.6 3.1-.6 
 function flames(n){ return n>0 ? Array.from({length:n},()=>FIRE).join('') : ''; }
 function vKasir(){
   const menu = S.menu.filter(m=>m.active);
-  $('#main').innerHTML = stockBanner() + autoBanner() + `<div class="grid">${menu.map(m=>{
+  $('#main').innerHTML = installBanner() + stockBanner() + autoBanner() + `<div class="grid">${menu.map(m=>{
       const q = CART.filter(c=>c.id===m.id).reduce((a,c)=>a+c.qty,0);
       return `<button class="item lvl lvl${Math.max(0,Math.min(5,m.heat||0))}" onclick="addItem('${m.id}')">
         <div class="lhead"><span class="lname">${esc(m.name)}</span><span class="chis">${flames(m.heat||0)}</span></div>
@@ -1176,6 +1176,20 @@ setInterval(checkNewDay, 30000);
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') checkNewDay(); });
 if(SESSION.employee && SESSION.loginDay!==dayKey(Date.now())){ SESSION.employee=''; save(K.session,SESSION); render(); }
 if(!SESSION.employee) pickEmployee(false); else ensureOutlet();
+/* ---------- pasang aplikasi dari Chrome ---------- */
+var INSTALL=null;   // var: dipakai render() sebelum baris ini dijalankan
+function isStandalone(){ return matchMedia('(display-mode: standalone)').matches || navigator.standalone===true; }
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); INSTALL=e; if(VIEW==='kasir') render(); });
+window.addEventListener('appinstalled', ()=>{ INSTALL=null; toast('Aplikasi terpasang. Buka dari layar utama HP.', 3500); render(); });
+function installBanner(){
+  if(!INSTALL || isStandalone()) return '';
+  try{ if(localStorage.getItem(PFX+'noinstall')===dayKey(Date.now())) return ''; }catch(e){}
+  return `<div class="notice ok">📲 <b>Pasang aplikasi ini di HP</b> supaya bisa dibuka langsung dari layar utama, termasuk saat offline.
+    <div style="margin-top:8px;display:flex;gap:8px"><button class="btn sm pri" onclick="doInstall()">Pasang aplikasi</button><button class="btn sm" onclick="hideInstall()">Nanti</button></div></div>`;
+}
+function doInstall(){ if(!INSTALL) return; INSTALL.prompt(); INSTALL.userChoice.finally(()=>{ INSTALL=null; render(); }); }
+function hideInstall(){ try{ localStorage.setItem(PFX+'noinstall', dayKey(Date.now())); }catch(e){} render(); }
+
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
