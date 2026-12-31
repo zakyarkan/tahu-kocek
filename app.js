@@ -201,10 +201,10 @@ function vKasir(){
   const menu = S.menu.filter(m=>m.active);
   $('#main').innerHTML = installBanner() + stockBanner() + autoBanner() + `<div class="grid">${menu.map(m=>{
       const q = CART.filter(c=>c.id===m.id).reduce((a,c)=>a+c.qty,0);
-      return `<button class="item lvl lvl${Math.max(0,Math.min(5,m.heat||0))}" onclick="addItem('${m.id}')">
+      return `<button class="item lvl lvl${Math.max(0,Math.min(5,m.heat||0))}${q?' sel':''}" onclick="addItem('${m.id}')">
         <div class="lhead"><span class="lname">${esc(m.name)}</span><span class="chis">${flames(m.heat||0)}</span></div>
         <div class="txt"><div class="nm">${esc(m.label||'')}</div><div class="pr">${rp(m.price)}</div></div>
-        ${q?`<span class="q">${q}</span>`:''}</button>`;
+        ${q?`<span class="q">×${q}</span>`:''}</button>`;
     }).join('')}</div>` + (menu.length?'':'<p class="empty">Belum ada menu aktif.</p>');
 }
 function addItem(id){
@@ -223,6 +223,7 @@ function renderCartBar(){
   if(show) $('#cartInfo').textContent = `${cartQty()} ${UNIT} · ${rp(cartTotal())}`;
 }
 
+const PAYICON={Tunai:'💵',QRIS:'📱',Transfer:'🏦'};
 function openCart(){
   if(!CART.length){ closeSheet(); return; }
   const rows = CART.map(c=>`
@@ -237,7 +238,7 @@ function openCart(){
     <div class="total"><span>Total</span><span>${rp(total)}</span></div>
     <div class="small muted">${cartQty()} ${UNIT}</div>
     <h3>Metode bayar</h3>
-    <div class="pay">${METHODS.map(m=>`<button class="${PAY.method===m?'on':''}" onclick="setMethod('${m}')">${m}</button>`).join('')}</div>
+    <div class="pay">${METHODS.map(m=>`<button class="${PAY.method===m?'on':''}" onclick="setMethod('${m}')"><i>${PAYICON[m]||''}</i>${m}</button>`).join('')}</div>
     <div id="cashBox" class="${PAY.method==='Tunai'?'':'hidden'}">
       <label class="field"><span>Uang diterima</span><input class="inp" id="paidIn" inputmode="numeric" placeholder="0" value="${PAY.paid||''}" oninput="onPaid(this)"></label>
       <div class="quick">${quick.map(v=>`<button onclick="setPaid(${v})">${v===total?'Uang pas':rp(v)}</button>`).join('')}</div>
